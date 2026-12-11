@@ -3,24 +3,24 @@
 {% block content %}
   <div class="col-xl-10 col-12">
     <h2>
-      All trackers <span class="badge badge-info">{{ count }}</span>
+      All trackers <span class="badge text-bg-info">{{ count }}</span>
     </h2>
   </div>
 
   <div class="col-xl-10 col-12">
-    <form class="form-inline" method="get">
-      <label class="sr-only" for="inlineFormTrackerName">Tracker name:</label>
-      <input type="text" class="form-control mb-2 mr-2 col-3" value="{{ filter_name }}" name="tracker_name" id="inlineFormTrackerName" placeholder="Tracker name">
-      <div class="form-row mb-2 ml-sm-2 mr-sm-2">
-        <select class="custom-select" id="trackers_select" name="trackers_select">
+    <form class="d-flex flex-column flex-sm-row flex-wrap align-items-stretch align-items-sm-center" method="get">
+      <label class="visually-hidden" for="inlineFormTrackerName">Tracker name:</label>
+      <input type="text" class="form-control flex-sm-grow-0 flex-sm-shrink-0 mb-2 me-sm-2" style="width: 400px; max-width: 100%;" value="{{ filter_name }}" name="tracker_name" id="inlineFormTrackerName" placeholder="Tracker name">
+      <div class="mb-2 me-sm-2">
+        <select class="form-select" id="trackers_select" name="trackers_select">
           <option value="" selected disabled>In εxodus?</option>
           <option value="all" {% if trackers_select == "all" %}selected{% endif %}>All trackers</option>
           <option value="exodus" {% if trackers_select == "exodus" %}selected{% endif %}>In εxodus</option>
           <option value="etip" {% if trackers_select == "etip" %}selected{% endif %}>Only in ETIP</option>
         </select>
       </div>
-      <div class="form-row mb-2 ml-sm-2 mr-sm-2">
-        <select class="custom-select" id="approve_select" name="approve_select">
+      <div class="mb-2 me-sm-2">
+        <select class="form-select" id="approve_select" name="approve_select">
           <option value="" selected disabled>Approved?</option>
           <option value="all" {% if approve_select == "all" %}selected{% endif %}>All trackers</option>
           <option value="no_approvals" {% if approve_select == "no_approvals" %}selected{% endif %}>No approvals</option>
@@ -28,11 +28,11 @@
           <option value="approved" {% if approve_select == "approved" %}selected{% endif %}>Approved</option>
         </select>
       </div>
-      <div class="form-check mb-2 mr-sm-2">
+      <div class="form-check mb-2 me-sm-2">
         <input type="checkbox" class="form-check-input" id="onlyCollisionCheckbox" name="only_collisions" {{ only_collisions }}/>
         <label class="form-check-label" for="onlyCollisionCheckbox">With collisions</label>
       </div>
-      <button type="submit" class="btn btn-primary mb-2 mr-2">Submit</button>
+      <button type="submit" class="btn btn-primary mb-2 me-sm-2">Submit</button>
       <a class="btn btn-info mb-2" href={% url 'trackers:index' %}>Clear filter</a>
     </form>
   </div>
@@ -62,7 +62,7 @@
                 </a>
                 <div class="progress">
                   <div class="progress-bar progress-bar-striped bg-info" role="progressbar" style="width: {{ tracker.progress }}%"
-                       aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"  data-toggle="tooltip" data-placement="right"  data-html="true" title="
+                       aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"  data-bs-toggle="tooltip" data-placement="right"  data-html="true" title="
                       Missing fields:
                       <ul>
                           {% for f in tracker.missing_fields %}
@@ -83,7 +83,7 @@
               </td>
               <td>
                 {% for c in tracker.category.all %}
-                  <span class="badge badge-primary">{{ c.name }}</span>
+                  <span class="badge bg-primary">{{ c.name }}</span>
                 {% endfor %}
               </td>
               <td>

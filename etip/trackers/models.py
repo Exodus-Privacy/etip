@@ -251,11 +251,11 @@ class Tracker(models.Model):
 
     def status_color_class(self):
         if self.status() == 'In εxodus':
-            return 'badge-success'
+            return 'text-bg-success'
         if self.status() == 'Approved':
-            return 'badge-info'
+            return 'text-bg-info'
         if self.status() == 'Waiting for review':
-            return 'badge-warning'
+            return 'text-bg-warning'
 
         return 'badge-danger'
 
