@@ -2,7 +2,7 @@ FROM python:3.11-slim-bookworm
 
 RUN apt-get update && apt-get install --no-install-recommends -y \
   gettext=0.* \
-  pipenv=2022.12.* \
+  pipenv=2026.12.* \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
