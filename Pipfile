@@ -4,17 +4,17 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-django = "==5.2.16"
-django-bootstrap3 = "~=25.3"
-django-reversion = "~=6.0.0"
-djangorestframework = "~=3.17.2"
-gunicorn = "~=23.0"
-markdown = "~=3.8.1"
-requests = "~=2.33"
+django = "==5.2.20"
+django-bootstrap3 = "~=26.3"
+django-reversion = "~=6.5.2"
+djangorestframework = "~=3.18.3"
+gunicorn = "~=27.0"
+markdown = "~=3.11.4"
+requests = "~=2.34"
 
 [dev-packages]
 autopep8 = "~=2.3"
-flake8 = "~=7.0"
+flake8 = "~=7.5"
 flake8-import-order = "~=0.19"
 flake8-use-fstring = "~=1.4"
 pep8-naming = "~=0.15"
